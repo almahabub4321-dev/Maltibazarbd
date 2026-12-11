@@ -1,0 +1,6 @@
+{
+  "name": "Maltibazar",
+  "description": "Maltibazar – Premium artisanal dry foods e-commerce store featuring nuts, exotic dates, dried fruits, organic seeds, secure payment gateway, live order tracking, and fast delivery alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

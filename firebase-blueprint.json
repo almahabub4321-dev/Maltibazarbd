@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe customer profile preferences and loyalty points without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "loyaltyPoints": { "type": "number" },
+        "expressAlertsEnabled": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "loyaltyPoints", "expressAlertsEnabled", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "UserContact": {
+      "title": "UserContact",
+      "description": "Strictly isolated PII document containing customer email and phone.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "updatedAt"]
+    },
+    "SavedAddress": {
+      "title": "SavedAddress",
+      "description": "Customer saved delivery address under user subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "street": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "postalCode": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "label", "recipientName", "phone", "street", "city", "postalCode", "isDefault", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer dry foods order with verified payment metadata and delivery stage.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "deliveryAddress": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "postalCode": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "subtotalBdt": { "type": "number" },
+        "deliveryFeeBdt": { "type": "number" },
+        "totalBdt": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad", "card", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "cod_pending"] },
+        "transactionId": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "paymentMaskedRef": { "type": "string", "maxLength": 30 },
+        "currentStage": { "type": "string", "enum": ["confirmed", "quality_check", "dispatched", "out_for_delivery", "delivered"] },
+        "estimatedDelivery": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "courierPartner": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "city",
+        "postalCode",
+        "subtotalBdt",
+        "deliveryFeeBdt",
+        "totalBdt",
+        "paymentMethod",
+        "paymentStatus",
+        "transactionId",
+        "currentStage",
+        "estimatedDelivery",
+        "courierPartner",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item snapshot stored under an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "variantLabel": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "variantGrams": { "type": "number" },
+        "unitPriceBdt": { "type": "number" },
+        "quantity": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 240 }
+      },
+      "required": ["orderId", "userId", "productId", "nameBn", "nameEn", "variantLabel", "variantGrams", "unitPriceBdt", "quantity", "image"]
+    },
+    "OrderTimelineEvent": {
+      "title": "OrderTimelineEvent",
+      "description": "Tracking milestone event stored under an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": { "type": "string", "enum": ["confirmed", "quality_check", "dispatched", "out_for_delivery", "delivered"] },
+        "hubBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "hubEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "noteBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "noteEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "stage", "hubBn", "hubEn", "noteBn", "noteEn", "createdAt"]
+    },
+    "DeliveryNotification": {
+      "title": "DeliveryNotification",
+      "description": "Real-time fast-delivery notification linked to a customer order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 5, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "stage": { "type": "string", "enum": ["confirmed", "quality_check", "dispatched", "out_for_delivery", "delivered"] },
+        "titleBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "messageBn": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "messageEn": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "stage", "titleBn", "titleEn", "messageBn", "messageEn", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer non-PII profile settings and loyalty balance."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserContact" },
+      "description": "Isolated customer PII (email and phone) accessible only by the owner or admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/SavedAddress" },
+      "description": "Customer saved delivery addresses gated by parent user ownership."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer orders with payment verification metadata and delivery stage."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Immutable line-item snapshots under each order."
+    },
+    "/orders/{orderId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/OrderTimelineEvent" },
+      "description": "Chronological tracking milestones under each order."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/DeliveryNotification" },
+      "description": "Real-time fast-delivery notifications scoped to owning customer."
+    }
+  }
+}
